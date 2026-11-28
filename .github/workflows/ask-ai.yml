@@ -15,13 +15,11 @@ jobs:
         uses: actions/ai-inference@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          model: openai/gpt-4o-mini
-          prompt: Give me a programming joke.
+          prompt: |
+            Give me a programming joke.
 
       - name: Display AI Response
-        env:
-          RESPONSE: ${{ steps.ai-response.outputs.response }}
         run: |
           echo "## 🤖 AI Response" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "$RESPONSE" >> $GITHUB_STEP_SUMMARY
+          echo "${{ steps.ai-response.outputs.response }}" >> $GITHUB_STEP_SUMMARY
