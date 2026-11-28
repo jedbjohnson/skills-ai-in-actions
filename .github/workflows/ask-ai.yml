@@ -14,9 +14,10 @@ jobs:
         id: ai-response
         uses: actions/ai-inference@v2
         with:
-          model: gpt-5.4-mini # Must match your exact Azure Deployment Name
+          model: gpt-5.4-mini 
           endpoint: ${{ secrets.AZURE_AI_ENDPOINT }}
           token: ${{ secrets.AZURE_AI_API_KEY }}
+          max-tokens: ""
           prompt: |
             Give me a programming joke.
 
