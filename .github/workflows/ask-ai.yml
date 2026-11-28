@@ -16,7 +16,7 @@ jobs:
         with:
           model: gpt-5.4-mini # Must match your exact Azure Deployment Name
           endpoint: ${{ secrets.AZURE_AI_ENDPOINT }}
-          token: ${{ secrets.AZURE_AI_KEY }}
+          token: ${{ secrets.AZURE_AI_API_KEY }}
           prompt: |
             Give me a programming joke.
 
